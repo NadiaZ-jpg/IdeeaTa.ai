@@ -1,12 +1,20 @@
 // Configurație PM2 pentru Watchdog și Dashboard.
 // Fără secrete aici: token-ul Telegram și cheia AI rămân unde sunt acum (notifier.py / ai_analyzer.py / .env).
 // Pornire: cd /opt/ideeata_monitor/ai-watchdog && pm2 start ecosystem.config.js && pm2 save
+const fs = require("fs");
+const path = require("path");
+
+// Pe server, pachetele (openai, flask, requests) sunt în venv-ul din acest folder.
+// Fără venv se folosește python3 din sistem.
+const VENV_PYTHON = path.join(__dirname, "venv", "bin", "python");
+const PYTHON = fs.existsSync(VENV_PYTHON) ? VENV_PYTHON : "python3";
+
 module.exports = {
   apps: [
     {
       name: "Watchdog",
       script: "monitor.py",
-      interpreter: "python3",
+      interpreter: PYTHON,
       interpreter_args: "-u",
       cwd: __dirname,
       autorestart: true,
@@ -25,7 +33,7 @@ module.exports = {
     {
       name: "Dashboard",
       script: "dashboard.py",
-      interpreter: "python3",
+      interpreter: PYTHON,
       interpreter_args: "-u",
       cwd: __dirname,
       autorestart: true,

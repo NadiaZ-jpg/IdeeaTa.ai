@@ -8,6 +8,11 @@ cd "$ROOT"
 
 APP_NAME="${PM2_APP_NAME:-ideeata}"
 
+# Watchdog nu trimite alerte cât timp există acest fișier (deploy în curs).
+MAINT_FILE="${WATCHDOG_MAINTENANCE_FILE:-/tmp/ideeata_maintenance}"
+touch "$MAINT_FILE"
+trap 'rm -f "$MAINT_FILE"' EXIT
+
 echo "==> Backup .env before sync"
 if [[ -f .env ]]; then
   cp -f .env /tmp/.env.backup

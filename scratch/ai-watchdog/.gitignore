@@ -1,0 +1,6 @@
+__pycache__/
+status.json
+status.json.tmp
+notifier.py
+ai_analyzer.py
+.env
